@@ -1,0 +1,10 @@
+_jaw = box(0.010, 0.008, 0.014) | bevel("all", 0.0015) | radial(3, r=0.0105)
+_hub = cyl(0.015, 0.016, segs=32) | bevel("all", 0.0015) | add(_jaw, at=(0,0,0.014)) | cut(cyl(0.005, 0.036, segs=20)) | mat("anodized_silver", color=(0.74,0.77,0.81), metallic=0.90, roughness=0.22)
+_spider_arm = box(0.007, 0.028, 0.010) | bevel("all", 0.0012)
+_spider = cyl(0.009, 0.010, segs=24) | add(_spider_arm) | add(_spider_arm | rot(0,0,60)) | add(_spider_arm | rot(0,0,120)) | cut(cyl(0.005, 0.014, segs=20)) | mat("safety_red", color=(0.80,0.18,0.14), metallic=0.10, roughness=0.52)
+_clamp_bolt = cyl(0.0022, 0.012, segs=12) | rot(90,0,0) | mat("gunmetal", color=(0.28,0.30,0.34), metallic=0.88, roughness=0.25)
+
+hub_bot = _hub | move(0,0,-0.015)
+hub_top = _hub | rot(180,0,60) | move(0,0,0.015)
+spider = _spider
+bolts = _clamp_bolt | move(0.011,0,-0.016) | add(_clamp_bolt, at=(0.011,0,0.016))

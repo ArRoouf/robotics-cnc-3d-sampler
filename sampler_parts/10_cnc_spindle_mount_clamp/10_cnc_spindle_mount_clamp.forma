@@ -1,0 +1,7 @@
+_block = box(0.096, 0.092, 0.044) | bevel("vertical", 0.006, segs=2) | bevel("top_rim", 0.002) | cut(cyl(0.0325, 0.052, segs=36)) | cut(box(0.005, 0.024, 0.052), at=(0,-0.036,0)) | cut(cyl(0.004, 0.098, segs=16) | rot(0,90,0), at=[(0,-0.036,0.012),(0,-0.036,-0.012)]) | mat("anodized_silver", color=(0.72,0.75,0.79), metallic=0.88, roughness=0.24)
+_back_flange = box(0.116, 0.014, 0.044) | bevel("all", 0.002) | cut(cyl(0.0035, 0.020, segs=14) | rot(90,0,0), at=[(-0.050,0,0.012),(0.050,0,0.012),(-0.050,0,-0.012),(0.050,0,-0.012)]) | mat("gunmetal", color=(0.35,0.38,0.42), metallic=0.85, roughness=0.28)
+_clamp_bolt = cyl(0.0045, 0.036, segs=16) | add(cyl(0.007, 0.007, segs=6), at=(0,0,0.018)) | rot(0,90,0) | mat("brass", color=(0.82,0.62,0.24), metallic=0.90, roughness=0.24)
+
+clamp_body = _block
+back_plate = _back_flange | move(0,0.048,0)
+bolts = _clamp_bolt | move(0.012,-0.036,0.012) | add(_clamp_bolt, at=(0.012,-0.036,-0.012))

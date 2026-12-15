@@ -1,0 +1,14 @@
+_endbell = box(0.057, 0.057, 0.012) | bevel("vertical", 0.005, segs=2) | bevel("top_rim", 0.0015) | mat("anodized_silver", color=(0.70,0.73,0.77), metallic=0.88, roughness=0.26)
+_stack = box(0.055, 0.055, 0.044) | bevel("vertical", 0.004, segs=2) | mat("charcoal_laminate", color=(0.22,0.24,0.27), metallic=0.75, roughness=0.40)
+_pilot = cyl(0.019, 0.004, segs=32) | bevel("top_rim", 0.001) | mat("anodized_silver", color=(0.70,0.73,0.77), metallic=0.88, roughness=0.26)
+_shaft = cyl(0.0032, 0.024, segs=24) | cut(box(0.004, 0.006, 0.018), at=(0.0042,0,0.004)) | mat("chrome", color=(0.88,0.90,0.93), metallic=0.96, roughness=0.10)
+_bolt = cyl(0.0024, 0.006, segs=12) | mat("brushed_steel", color=(0.65,0.68,0.72), metallic=0.90, roughness=0.24)
+_conn = box(0.018, 0.014, 0.012) | bevel("all", 0.0015) | mat("anodized_blue", color=(0.16,0.34,0.62), metallic=0.25, roughness=0.45)
+
+front_bell = _endbell | move(0,0,0.028)
+rear_bell = _endbell | move(0,0,-0.028)
+stator = _stack
+pilot = _pilot | move(0,0,0.036)
+shaft = _shaft | move(0,0,0.048)
+bolts = _bolt | move(0.0235,0.0235,0.035) | add(_bolt, at=(-0.0235,0.0235,0.035)) | add(_bolt, at=(0.0235,-0.0235,0.035)) | add(_bolt, at=(-0.0235,-0.0235,0.035))
+connector = _conn | move(0,-0.030,-0.026)
